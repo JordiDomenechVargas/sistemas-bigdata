@@ -1,0 +1,19 @@
+Crea una API REST en Node.js con Express que:
+
+1. Tenga un endpoint GET /weather que devuelva datos meteorológicos actuales
+2. Obtenga los datos de Open-Meteo: https://api.open-meteo.com/v1/forecast?latitude=39.47&longitude=-0.38&current_weather=true
+3. La respuesta debe mostrar:
+   - Temperatura en Celsius y Fahrenheit
+   - Velocidad del viento en km/h y m/s
+4. Crea funciones para convertir unidades (celsiusToFahrenheit, kmhToMs, etc)
+5. Escribe tests con Jest para esas funciones (valores válidos, inválidos, negativos)
+6. Haz una página HTML que muestre los datos cuando carges http://localhost:3000
+7. Añade documentación Swagger en /api-docs
+
+Estructura:
+- src/ (código)
+- tests/ (tests)
+- public/ (página HTML)
+- package.json con scripts start y test
+
+Comenta el código en español.

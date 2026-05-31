@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather API - Valencia</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+      .card {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 2.5rem;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      }
+      h1 {
+        margin: 0 0 .25rem;
+        font-size: 1.75rem;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin: 0 0 1.75rem;
+        font-size: .9rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .metric {
+        background: rgba(15, 23, 42, 0.6);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+      .metric .label {
+        color: var(--muted);
+        font-size: .8rem;
+        text-transform: uppercase;
+        letter-spacing: .05em;
+      }
+      .metric .value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-top: .25rem;
+      }
+      .metric .alt {
+        color: var(--accent);
+        font-size: .95rem;
+        margin-top: .25rem;
+      }
+      footer {
+        margin-top: 1.75rem;
+        color: var(--muted);
+        font-size: .8rem;
+        text-align: center;
+      }
+      footer a { color: var(--accent); text-decoration: none; }
+      .error { color: #f87171; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Tiempo actual</h1>
+      <p class="subtitle" id="subtitle">Valencia, Espana</p>
+
+      <div class="grid" id="content">
+        <p>Cargando datos...</p>
+      </div>
+
+      <footer>
+        Datos: <a href="https://open-meteo.com">Open-Meteo</a> &middot;
+        <a href="/api-docs">Documentacion API</a>
+      </footer>
+    </div>
+
+    <script>
+      // Consume el endpoint /weather y pinta los datos en la tarjeta.
+      async function loadWeather() {
+        const container = document.getElementById('content');
+        try {
+          const res = await fetch('/weather');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+
+          document.getElementById('subtitle').textContent =
+            `Lat ${data.location.latitude}, Lon ${data.location.longitude} - medido a las ${data.measuredAt}`;
+
+          container.innerHTML = `
+            <div class="metric">
+              <div class="label">Temperatura</div>
+              <div class="value">${data.temperature.celsius} &deg;C</div>
+              <div class="alt">${data.temperature.fahrenheit} &deg;F</div>
+            </div>
+            <div class="metric">
+              <div class="label">Viento</div>
+              <div class="value">${data.wind.kmh} km/h</div>
+              <div class="alt">${data.wind.ms} m/s</div>
+            </div>
+            <div class="metric">
+              <div class="label">Direccion del viento</div>
+              <div class="value">${data.wind.direction}&deg;</div>
+            </div>
+            <div class="metric">
+              <div class="label">Condicion</div>
+              <div class="value">${data.weatherDescription}</div>
+              <div class="alt">codigo ${data.weatherCode}</div>
+            </div>
+          `;
+        } catch (err) {
+          container.innerHTML = `<p class="error">Error cargando los datos: ${err.message}</p>`;
+        }
+      }
+
+      loadWeather();
+    </script>
+  </body>
+</html>

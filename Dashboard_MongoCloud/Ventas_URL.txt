@@ -1,0 +1,1 @@
+https://charts.mongodb.com/charts-project-0-kiufbtg/embed/dashboards?id=cd18aa6e-b99e-460a-8a53-9e98b91622e2&theme=light&autoRefresh=true&maxDataAge=14400&showTitleAndDesc=false&scalingWidth=fixed&scalingHeight=fixed
